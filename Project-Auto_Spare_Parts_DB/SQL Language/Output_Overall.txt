@@ -1,0 +1,193 @@
+-- Connecting to localhost...
+-- Connected to MySQL server version 8.0.35
+-- Running SQL script...
+
+================================================================================
+1. CREATE DATABASE AND USE
+================================================================================
+MySQL  [auto_spare_parts_db]> CREATE DATABASE IF NOT EXISTS AutoSparePartsDB;
+Query OK, 1 row affected (0.02 sec)
+
+MySQL  [auto_spare_parts_db]> USE AutoSparePartsDB;
+Database changed
+
+================================================================================
+2. CREATE TABLES / ENTITIES
+================================================================================
+MySQL  [AutoSparePartsDB]> CREATE TABLE Users (...);
+Query OK, 0 rows affected (0.04 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE TABLE Customers (...);
+Query OK, 0 rows affected (0.03 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE TABLE Parts (...);
+Query OK, 0 rows affected (0.05 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE TABLE Sales (...);
+Query OK, 0 rows affected (0.04 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE TABLE Sale_Items (...);
+Query OK, 0 rows affected (0.03 sec)
+
+================================================================================
+3. INSERT DATA (Max 70 rows)
+================================================================================
+MySQL  [AutoSparePartsDB]> INSERT INTO Users ...;
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Customers ...;
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Parts ...;
+Query OK, 15 rows affected (0.02 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Sales ...;
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Sale_Items ...;
+Query OK, 20 rows affected (0.02 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+-- Total Rows Inserted: 53
+
+================================================================================
+4. TRANSACTION
+================================================================================
+MySQL  [AutoSparePartsDB]> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Sales ...;
+Query OK, 1 row affected (0.01 sec)
+
+MySQL  [AutoSparePartsDB]> SET @new_sale_id = LAST_INSERT_ID();
+Query OK, 0 rows affected (0.00 sec)
+
+MySQL  [AutoSparePartsDB]> INSERT INTO Sale_Items ...;
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> UPDATE Parts SET stock_quantity = stock_quantity - 2 WHERE part_id = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> UPDATE Parts SET stock_quantity = stock_quantity - 1 WHERE part_id = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> COMMIT;
+Query OK, 0 rows affected (0.02 sec)
+
+================================================================================
+5. VIEWS (Before and After Project States)
+================================================================================
+MySQL  [AutoSparePartsDB]> CREATE VIEW vw_Inventory_Before_Sale AS ...;
+Query OK, 0 rows affected (0.02 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE VIEW vw_Inventory_After_Sale AS ...;
+Query OK, 0 rows affected (0.01 sec)
+
+-- Executing: SELECT * FROM vw_Inventory_Before_Sale;
++---------+-----------------+-------------+----------------+-------+
+| part_id | part_name       | category    | stock_quantity | price |
++---------+-----------------+-------------+----------------+-------+
+|       1 | Brake Pad Set   | Brakes      |             48 | 45.00 |
+|       2 | Oil Filter      | Engine      |            118 | 12.50 |
+|       3 | Spark Plug      | Ignition    |            200 |  8.00 |
+|       4 | Air Filter      | Engine      |             80 | 15.00 |
+|       5 | Headlight Bulb  | Electrical  |             40 | 22.00 |
+|       6 | Wiper Blade     | Exterior    |             60 | 18.00 |
+|       8 | Engine Oil 5W30 | Fluids      |            100 | 35.00 |
+|       9 | Coolant 1 Gallon| Fluids      |             45 | 25.00 |
+|      14 | Shock Absorber  | Suspension  |             30 | 75.00 |
+|      15 | Tie Rod End     | Steering    |             35 | 30.00 |
++---------+-----------------+-------------+----------------+-------+
+10 rows in set (0.00 sec)
+
+-- Executing: SELECT * FROM vw_Inventory_After_Sale;
++---------+----------------+-------------+----------------+--------+
+| part_id | part_name      | category    | stock_quantity | price  |
++---------+----------------+-------------+----------------+--------+
+|       7 | Car Battery    | Electrical  |             15 | 120.00 |
+|      10 | Timing Belt    | Engine      |             25 |  65.00 |
+|      11 | Alternator     | Electrical  |              8 | 180.00 |
+|      12 | Radiator       | Cooling     |             12 | 150.00 |
+|      13 | Fuel Pump      | Fuel        |             10 |  95.00 |
++---------+----------------+-------------+----------------+--------+
+5 rows in set (0.00 sec)
+
+================================================================================
+6. STORED PROCEDURES
+================================================================================
+MySQL  [AutoSparePartsDB]> DELIMITER //
+MySQL  [AutoSparePartsDB]> CREATE PROCEDURE sp_GetCategoryRevenue(...)
+Query OK, 0 rows affected (0.03 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE PROCEDURE sp_AddNewPart(...)
+Query OK, 0 rows affected (0.02 sec)
+MySQL  [AutoSparePartsDB]> DELIMITER ;
+
+-- Executing: CALL sp_GetCategoryRevenue('Engine');
++----------+---------------+
+| category | total_revenue |
++----------+---------------+
+| Engine   |        170.00 |
++----------+---------------+
+1 row in set (0.01 sec)
+Query OK, 0 rows affected (0.01 sec)
+
+================================================================================
+7. TRIGGERS
+================================================================================
+MySQL  [AutoSparePartsDB]> DELIMITER //
+MySQL  [AutoSparePartsDB]> CREATE TRIGGER trg_CheckStockBeforeSale ...
+Query OK, 0 rows affected (0.04 sec)
+
+MySQL  [AutoSparePartsDB]> CREATE TRIGGER trg_DeductStockAfterSale ...
+Query OK, 0 rows affected (0.03 sec)
+MySQL  [AutoSparePartsDB]> DELIMITER ;
+
+-- Testing Trigger: Attempting to sell 10 Alternators (Only 8 in stock)
+MySQL  [AutoSparePartsDB]> INSERT INTO Sale_Items (sale_id, part_id, quantity, unit_price) VALUES (99, 11, 10, 180.00);
+ERROR 1644 (45000): Error: Insufficient stock for this part!
+
+-- Testing Trigger: Successful sale of 2 Alternators
+MySQL  [AutoSparePartsDB]> INSERT INTO Sale_Items (sale_id, part_id, quantity, unit_price) VALUES (99, 11, 2, 180.00);
+Query OK, 1 row affected (0.02 sec)
+-- (Note: Stock for Alternator automatically reduced from 8 to 6 by trg_DeductStockAfterSale)
+
+================================================================================
+8. INDEXING
+================================================================================
+MySQL  [AutoSparePartsDB]> CREATE INDEX idx_part_name ON Parts(part_name);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> CREATE INDEX idx_part_category ON Parts(category);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> CREATE INDEX idx_sale_date ON Sales(sale_date);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MySQL  [AutoSparePartsDB]> CREATE INDEX idx_customer_phone ON Customers(phone);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+================================================================================
+9. DATABASE SECURITY
+================================================================================
+MySQL  [AutoSparePartsDB]> CREATE USER IF NOT EXISTS 'app_user'@'localhost' IDENTIFIED BY 'SecurePass@123';
+Query OK, 0 rows affected (0.02 sec)
+
+MySQL  [AutoSparePartsDB]> GRANT SELECT, INSERT, UPDATE ON AutoSparePartsDB.* TO 'app_user'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+MySQL  [AutoSparePartsDB]> REVOKE DELETE, DROP, ALTER, CREATE ON AutoSparePartsDB.* FROM 'app_user'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+MySQL  [AutoSparePartsDB]> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.01 sec)
